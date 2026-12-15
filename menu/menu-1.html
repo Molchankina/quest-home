@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#e9cfa2">
+        <meta name="description" content="Квест «Бригантина». Пионерский лагерь, лето 1989 года.">
+        <title>Бригантина — Квест Хоум</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="../home.css">
+        <link rel="stylesheet" href="menu-1.css">
+        <script src="../home.js" defer></script>
+        <script src="menu-1.js" defer></script>
+    </head>
+    <body>
+        <header class="header" id="header">
+            <a href="../home.html" class="logo">
+                <span class="logo-star">★</span>
+                <span class="logo-text">КВЕСТ<br>ХОУМ</span>
+            </a>
+            <nav class="navigation" id="navigation">
+                <a href="../home.html#gifts">Квесты</a>
+                <a href="../home.html#custom-quest">Квесты на заказ</a>
+                <a href="../home.html#contacts">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <button class="account-button" data-modal="auth-modal">
+                    <span class="account-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+                        </svg>
+                    </span>
+                    <span>Войти<br>/ Регистрация</span>
+                </button>
+                <button class="cart-button" id="cart-button">
+                    <span class="cart-icon" aria-hidden="true"></span>
+                    <span>Корзина</span>
+                </button>
+            </div>
+            <button
+                class="mobile-menu-button"
+                id="mobile-menu-button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+            <div class="garland-overlay">
+                <img
+                    src="../images/garland.png"
+                    alt=""
+                    class="garland-image"
+                >
+            </div>
+        </header>
+        <main>
+            <section class="brig-hero">
+                <div class="brig-hero-image"></div>
+                <div class="brig-hero-overlay"></div>
+                <div class="brig-hero-content">
+                    <p class="brig-overline">
+                        СМЕНА № 01 · ЛАГЕРЬ «БРИГАНТИНА»
+                    </p>
+                    <h1>
+                        Письмо из<br>1989 года
+                    </h1>
+                    <div class="brig-title-line"></div>
+                    <p class="brig-hero-description">
+                        Квест «Письмо из 1989 года» это ностальгическое приключение для взрослых и детей от 8 лет. 
+                        Участники переносятся в пионерский лагерь «Бригантина» 1989 года, чтобы разгадать 
+                        тайну прошлого и исправить старые ошибки, выполняя командные задания.
+                    </p>
+                    <a href="#brig-about" class="brig-button">
+                        УЗНАТЬ О КВЕСТЕ
+                        <span>→</span>
+                    </a>
+                </div>
+                <div class="brig-hero-stamp">
+                    <strong>ПИОНЕРСКИЙ<br>ЛАГЕРЬ</strong>
+                </div>
+            </section>
+            <section class="brig-about" id="brig-about">
+                <div class="brig-about-layout">
+                    <div class="brig-about-heading">
+                        <p class="brig-red-label">
+                            · 1989 ·
+                        </p>
+                        <h2>
+                            ЛАГЕРЬ «БРИГАНТИНА»
+                        </h2>
+                        <div class="brig-red-line"></div>
+                    </div>
+                    <div class="brig-about-text">
+                        <p>
+                            Ведущий в образе вожатой встречает участников в лагере «Бригантина» и 
+                            объявляет легенду о тайне, которая связана с событиями 1989 года. 
+                            Игроки делятся на пары, получают конверты с ролями и заданиями, а затем 
+                            отправляются выполнять командные испытания. В программе — разгадывание ребуса, 
+                            ответы на вопросы пионерской викторины, поиск союзников и сбор подсказок. 
+                            На протяжении игры атмосферу дополняют загадочные персонажи, которые появляются 
+                            в локации и создают ощущение лёгкой мистики. Ведущий поддерживает дух пионерского отряда, 
+                            помогает участникам и следит за таймингом. Финал включает подведение итогов, 
+                            награждение победителя и ностальгическую вечеринку под пионерские песни.
+                        </p>
+                    </div>
+                </div>
+                <div class="brig-about-bottom">
+                    <span>ПИОНЕРСКИЙ ОТРЯД</span>
+                    <span>ДРУЖБА · ТАЙНЫ · ПРИКЛЮЧЕНИЯ</span>
+                    <span>ЛЕТО 1989</span>
+                </div>
+            </section>
+            <section class="brig-game">
+                <div class="brig-game-heading">
+                    <p class="brig-red-label">
+                        ВНИМАНИЕ, ПИОНЕРЫ!
+                    </p>
+                    <h2>
+                        ЧТО ЖДЁТ<br>УЧАСТНИКОВ
+                    </h2>
+                    <p class="brig-text">
+                        [КОРОТКОЕ ВСТУПЛЕНИЕ К ИГРОВОМУ ПРОЦЕССУ]
+                    </p>
+                </div>
+                <div class="brig-game-list">
+                    <article class="brig-game-item">
+                        <button class="brig-game-trigger" type="button" aria-expanded="false">
+                            <span class="brig-game-number">01</span>
+                            <span class="brig-game-title">Встреча и погружение в легенду</span>
+                            <span class="brig-game-mark">+</span>
+                        </button>
+                        <div class="brig-game-description" hidden>
+                            <p>
+                                Участников встречает ведущий в образе пионервожатой.
+                                Он знакомит отряд с лагерем «Бригантина», рассказывает
+                                легенду о загадочной истории, связанной с событиями
+                                1989 года, и объясняет правила предстоящего приключения.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="brig-game-item">
+                        <button class="brig-game-trigger" type="button" aria-expanded="false">
+                            <span class="brig-game-number">02</span>
+                            <span class="brig-game-title">Распределение ролей</span>
+                            <span class="brig-game-mark">+</span>
+                        </button>
+                        <div class="brig-game-description" hidden>
+                            <p>
+                                Игроки делятся на пары и получают специальные конверты
+                                с индивидуальными ролями и заданиями. Каждый участник
+                                становится частью истории, а взаимодействие с другими
+                                игроками помогает постепенно продвигаться по игре.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="brig-game-item">
+                        <button class="brig-game-trigger" type="button" aria-expanded="false">
+                            <span class="brig-game-number">03</span>
+                            <span class="brig-game-title">Командные испытания</span>
+                            <span class="brig-game-mark">+</span>
+                        </button>
+                        <div class="brig-game-description" hidden>
+                            <p>
+                                Отряду предстоит проявить смекалку и командный дух:
+                                разгадать ребус, пройти пионерскую викторину, найти
+                                союзников и собрать необходимые подсказки.
+                                На протяжении игры участников ждут неожиданные
+                                встречи с загадочными персонажами.
+                            </p>
+                        </div>
+                    </article>
+                    <article class="brig-game-item">
+                        <button class="brig-game-trigger" type="button" aria-expanded="false">
+                            <span class="brig-game-number">04</span>
+                            <span class="brig-game-title">Финал и награждение</span>
+                            <span class="brig-game-mark">+</span>
+                        </button>
+                        <div class="brig-game-description" hidden>
+                            <p>
+                                В завершение игры ведущий подводит итоги испытаний,
+                                объявляет победителя и проводит награждение.
+                                А после напряжённого приключения участников ждёт
+                                настоящая ностальгическая вечеринка под пионерские песни.
+                            </p>
+                        </div>
+                    </article>
+                </div>
+                <div class="brig-game-note">
+                    Возраст: взрослые 18–99 лет, дети от 8 лет (роли загадочных персонажей могут играть взрослые).
+                    <br>
+                    Количество игроков: 9–12 человек; для 9 участников предусмотрен упрощённый вариант.
+                    <br>
+                    Длительность: 1,5–2 часа.
+                </div>
+            </section>
+            <section class="brig-atmosphere">
+                <div class="brig-atmosphere-photo"></div>
+                <div class="brig-atmosphere-content">
+                    <p class="brig-overline">
+                        ЛЕТО. ПИОНЕРСКИЙ ЛАГЕРЬ. 1989 ГОД.
+                    </p>
+                    <h2>
+                        ПОГРУЗИСЬ В<br>ПРОШЛОЕ
+                    </h2>
+                    <div class="brig-atmosphere-line"></div>
+                    <p>
+                        Атмосфера квеста пропитана ностальгией по советскому пионерскому 
+                        лагерю. Участники чувствуют себя частью дружного отряда, где ценятся
+                         взаимовыручка, смекалка и командный дух.
+                    </p>
+                </div>
+            </section>
+            <section class="brig-kit" id="brig-kit">
+                <div class="brig-kit-heading">
+                    <p class="brig-red-label">
+                        ВСЁ НЕОБХОДИМОЕ ДЛЯ СМЕНЫ
+                    </p>
+                    <h2>
+                        ЧТО ВХОДИТ<br>В КВЕСТ
+                    </h2>
+                    <p class="brig-text">
+                        [КОРОТКОЕ ОПИСАНИЕ КОМПЛЕКТАЦИИ]
+                    </p>
+                </div>
+                <div class="brig-kit-list">
+                    <article class="brig-kit-item">
+                        <span class="brig-kit-number">01</span>
+                        <div class="brig-kit-image brig-kit-image-one"></div>
+                        <h3>ИНСТРУКЦИЯ</h3>
+                        <p>[ОПИСАНИЕ ЭЛЕМЕНТА]</p>
+                    </article>
+                    <article class="brig-kit-item">
+                        <span class="brig-kit-number">02</span>
+                        <div class="brig-kit-image brig-kit-image-two"></div>
+                        <h3>РОЛИ</h3>
+                        <p>[ОПИСАНИЕ ЭЛЕМЕНТА]</p>
+                    </article>
+                    <article class="brig-kit-item">
+                        <span class="brig-kit-number">03</span>
+                        <div class="brig-kit-image brig-kit-image-three"></div>
+                        <h3>РЕКВИЗИТЫ</h3>
+                        <p>[ОПИСАНИЕ ЭЛЕМЕНТА]</p>
+                    </article>
+                    <article class="brig-kit-item">
+                        <span class="brig-kit-number">04</span>
+                        <div class="brig-kit-image brig-kit-image-four"></div>
+                        <h3>НАГРАДА ПОБЕДИТЕЛЮ</h3>
+                        <p>[ОПИСАНИЕ ЭЛЕМЕНТА]</p>
+                    </article>
+                </div>
+            </section>
+            <section class="brig-purchase" id="purchase">
+                <div class="brig-ticket">
+                    <div class="brig-ticket-top">
+                        <span>КВЕСТ ХОУМ</span>
+                        <span>ЛАГЕРЬ «БРИГАНТИНА»</span>
+                        <span>№ 001</span>
+                    </div>
+                    <div class="brig-ticket-main">
+                        <div class="brig-ticket-info">
+                            <p class="brig-red-label">
+                                ТВОЯ СМЕНА НАЧИНАЕТСЯ ЗДЕСЬ
+                            </p>
+                            <h2>Письмо из 1989 года</h2>
+                            <p>
+                                Готовый квест-набор «Письмо из 1989 года» — это полностью 
+                                сценарированный продукт в PDF-формате для самостоятельного 
+                                проведения. В комплекте — легенда, роли, задания, меню, подсказки, финальный сценарий с награждением и 
+                                вечеринкой. Вы просто скачиваете, распечатываете и организуете 
+                                ностальгическое приключение для 
+                                взрослых и детей от 8 лет в любом помещении или на открытой площадке.
+                            </p>
+                            <div class="brig-ticket-details">
+                                <div>
+                                    <span>ФОРМАТ</span>
+                                    <strong>ЦИФРОВОЙ PDF</strong>
+                                </div>
+                                <div>
+                                    <span>УЧАСТНИКИ</span>
+                                    <strong>9-12</strong>
+                                </div>
+                                <div>
+                                    <span>ПРОДОЛЖИТЕЛЬНОСТЬ</span>
+                                    <strong>1.5-2 ЧАСА</strong>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="brig-ticket-price">
+                            <span class="brig-price-label">
+                                СТОИМОСТЬ КВЕСТА
+                            </span>
+                            <strong class="brig-price">
+                                [ЦЕНА] ₽
+                            </strong>
+                            <div class="brig-quantity">
+                                <button
+                                    type="button"
+                                    id="quantity-minus"
+                                    aria-label="Уменьшить количество"
+                                >
+                                    −
+                                </button>
+                                <span id="quantity-value">1</span>
+                                <button
+                                    type="button"
+                                    id="quantity-plus"
+                                    aria-label="Увеличить количество"
+                                >
+                                    +
+                                </button>
+                            </div>
+                            <button
+                                class="brig-button brig-add-button"
+                                id="add-to-cart"
+                                type="button"
+                            >
+                                ДОБАВИТЬ В КОРЗИНУ
+                                <span>→</span>
+                            </button>
+                            <p class="brig-purchase-message" id="purchase-message">
+                                [ИНФОРМАЦИЯ О ПОКУПКЕ]
+                            </p>
+                        </div>
+                    </div>
+                    <div class="brig-ticket-bottom">
+                        <span>БУДЬ ГОТОВ!</span>
+                        <span>ЛЕТО 1989</span>
+                        <span>БРИГАНТИНА</span>
+                    </div>
+                    <div class="brig-ticket-stamp">
+                        ОДОБРЕНО
+                    </div>
+                </div>
+            </section>
+        </main>
+        <footer class="footer" id="contacts">
+            <div class="footer-logo">
+                <a href="../home.html" class="logo">
+                    <span class="logo-star">★</span>
+                    <span class="logo-text">КВЕСТ<br>ХОУМ</span>
+                </a>
+                <p>Квесты с историей</p>
+            </div>
+            <nav class="footer-navigation">
+                <a href="../home.html#gifts">Квесты</a>
+                <a href="../home.html#author-quests">Квесты на заказ</a>
+                <a href="../home.html#contacts">Контакты</a>
+            </nav>
+            <div class="footer-contacts">
+                <a href="tel:+74951234567">
+                    +7 (495) 123-45-67
+                </a>
+                <a href="mailto:hello@questhom.ru">
+                    hello@questhom.ru
+                </a>
+            </div>
+            <div class="footer-documents">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Пользовательское соглашение</a>
+            </div>
+        </footer>
+        <div class="modal" id="auth-modal" aria-hidden="true">
+            <div class="modal-content">
+                <button class="modal-close" aria-label="Закрыть">
+                    ×
+                </button>
+                <h2>ВХОД</h2>
+                <form id="auth-form">
+                    <label for="auth-email">
+                        Электронная почта
+                    </label>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        required
+                    >
+                    <label for="auth-password">
+                        Пароль
+                    </label>
+                    <input
+                        type="password"
+                        id="auth-password"
+                        required
+                    >
+                    <button type="submit" class="button">
+                        Войти
+                    </button>
+                </form>
+                <button
+                    class="registration-switch"
+                    id="registration-switch"
+                >
+                    Регистрация
+                </button>
+            </div>
+        </div>
+        <div class="cart-panel" id="cart-panel" aria-hidden="true">
+            <button class="cart-close" id="cart-close">
+                ×
+            </button>
+            <h2>КОРЗИНА</h2>
+            <div class="cart-content">
+                Пока здесь ничего нет.
+            </div>
+        </div>
+    </body>
+</html>
