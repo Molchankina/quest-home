@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#E9D6B5">
+
+        <meta
+            name="description"
+            content="Подарочный квест от Квест Хоум. Необычное приключение и поиск подарка."
+        >
+
+        <title>Название квеста — Квест Хоум</title>
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;600;700;800;900&display=swap"
+            rel="stylesheet"
+        >
+
+        <link rel="stylesheet" href="../home.css">
+        <link rel="stylesheet" href="gift-1.css">
+
+        <script src="../home.js" defer></script>
+        <script src="gift-1.js" defer></script>
+    </head>
+    <body>
+
+        <!-- ШАПКА САЙТА -->
+
+        <header class="header" id="header">
+
+            <a href="../home.html" class="logo">
+                <span class="logo-star">★</span>
+                <span class="logo-text">КВЕСТ<br>ХОУМ</span>
+            </a>
+
+            <nav class="navigation" id="navigation">
+                <a href="../home.html#gifts">Квесты</a>
+                <a href="../home.html#custom-quest">Квесты на заказ</a>
+                <a href="../home.html#contacts">Контакты</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <button class="account-button" data-modal="auth-modal">
+                    <span class="account-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4" />
+                            <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
+                        </svg>
+                    </span>
+
+                    <span>Войти<br>/ Регистрация</span>
+                </button>
+
+                <button class="cart-button" id="cart-button">
+                    <span class="cart-icon" aria-hidden="true"></span>
+                    <span>Корзина</span>
+                </button>
+
+            </div>
+
+            <button
+                class="mobile-menu-button"
+                id="mobile-menu-button"
+                aria-label="Открыть меню"
+                aria-expanded="false"
+            >
+                ☰
+            </button>
+
+        </header>
+
+        <main>
+
+            <!-- ПЕРВЫЙ ЭКРАН -->
+
+            <section class="gift-hero">
+
+                <div class="gift-hero-photo"></div>
+                <div class="gift-hero-overlay"></div>
+
+                <div class="gift-hero-top">
+                    <span>КВЕСТ ХОУМ</span>
+                    <span>КОЛЛЕКЦИЯ «ПОИСК ПОДАРКОВ»</span>
+                    <span>№ 001</span>
+                </div>
+
+                <div class="gift-hero-content">
+
+                    <p class="gift-overline">
+                        ПОДАРОЧНОЕ ПРИКЛЮЧЕНИЕ · № 001
+                    </p>
+
+                    <h1>
+                        НАЗВАНИЕ<br>
+                        КВЕСТА
+                    </h1>
+
+                    <div class="gift-title-line"></div>
+
+                    <p class="gift-hero-description">
+                        Здесь будет короткое описание квеста.
+                        Расскажите, какое приключение ждёт человека,
+                        что ему предстоит найти и почему этот подарок
+                        станет особенным.
+                    </p>
+
+                    <a href="#gift-route" class="gift-button">
+                        НАЧАТЬ ПРИКЛЮЧЕНИЕ
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="gift-hero-stamp">
+                    <span>ОСОБЫЙ</span>
+                    <strong>ПОДАРОК</strong>
+                    <span>С СЮРПРИЗОМ</span>
+                </div>
+
+                <div class="gift-hero-bottom">
+                    <span>СЕКРЕТНОЕ ДЕЛО</span>
+                    <span>ВАШ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+                    <span>КВЕСТ № 001</span>
+                </div>
+
+            </section>
+
+            <!-- ПАСПОРТ КВЕСТА -->
+
+            <section class="gift-passport">
+
+                <div class="gift-section-heading">
+
+                    <p class="gift-red-label">
+                        КРАТКИЕ СВЕДЕНИЯ
+                    </p>
+
+                    <h2>
+                        ПАСПОРТ<br>
+                        ПРИКЛЮЧЕНИЯ
+                    </h2>
+
+                </div>
+
+                <div class="gift-passport-grid">
+
+                    <article class="gift-passport-item">
+
+                        <span class="gift-passport-number">01</span>
+
+                        <span class="gift-passport-label">
+                            ПРОДОЛЖИТЕЛЬНОСТЬ
+                        </span>
+
+                        <strong class="gift-passport-value">
+                            2–3 ЧАСА
+                        </strong>
+
+                        <p>
+                            Время, которое потребуется
+                            для прохождения квеста.
+                        </p>
+
+                    </article>
+
+                    <article class="gift-passport-item">
+
+                        <span class="gift-passport-number">02</span>
+
+                        <span class="gift-passport-label">
+                            ДЛЯ КОГО
+                        </span>
+
+                        <strong class="gift-passport-value">
+                            ДЛЯ НЕГО
+                        </strong>
+
+                        <p>
+                            Подарок, подготовленный
+                            специально для него.
+                        </p>
+
+                    </article>
+
+                    <article class="gift-passport-item">
+
+                        <span class="gift-passport-number">03</span>
+
+                        <span class="gift-passport-label">
+                            ПОВОД
+                        </span>
+
+                        <strong class="gift-passport-value">
+                            ДЕНЬ РОЖДЕНИЯ
+                        </strong>
+
+                        <p>
+                            Подойдёт для празднования
+                            особенного дня.
+                        </p>
+
+                    </article>
+
+                </div>
+
+                <div class="gift-passport-bottom">
+                    <span>КАТЕГОРИЯ: ПОИСК ПОДАРКОВ</span>
+                    <span>ФОРМАТ: ДОМАШНИЙ КВЕСТ</span>
+                    <span>КВЕСТ ХОУМ</span>
+                </div>
+
+            </section>
+
+            <!-- ОПИСАНИЕ СЮЖЕТА -->
+
+            <section class="gift-story">
+
+                <div class="gift-story-photo"></div>
+
+                <div class="gift-story-content">
+
+                    <p class="gift-red-label">
+                        ВАШЕ ДЕЛО НАЧИНАЕТСЯ
+                    </p>
+
+                    <h2>
+                        У КАЖДОГО<br>
+                        ПОДАРКА<br>
+                        ЕСТЬ СВОЯ<br>
+                        ИСТОРИЯ
+                    </h2>
+
+                    <div class="gift-story-line"></div>
+
+                    <p>
+                        Здесь размещается основное описание сюжета.
+                        Оно должно объяснять завязку истории, цель
+                        участника и общую атмосферу приключения.
+                    </p>
+
+                    <p>
+                        Не раскрывайте финальный сюрприз.
+                        Пусть человек узнает о предстоящем приключении
+                        ровно столько, сколько необходимо для интереса.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <!-- МАРШРУТ КВЕСТА -->
+
+            <section class="gift-route" id="gift-route">
+
+                <div class="gift-section-heading">
+
+                    <p class="gift-red-label">
+                        МАРШРУТНОЕ ДЕЛО № 001
+                    </p>
+
+                    <h2>
+                        ПУТЬ К<br>
+                        ПОДАРКУ
+                    </h2>
+
+                    <p class="gift-section-description">
+                        От первого задания до главного сюрприза.
+                        Каждый следующий шаг приближает участника
+                        к разгадке.
+                    </p>
+
+                </div>
+
+                <div class="gift-route-map">
+
+                    <div class="gift-route-line"></div>
+
+                    <!-- СТАРТ -->
+
+                    <article class="gift-route-point gift-route-start">
+
+                        <div class="gift-route-marker">
+                            <span>СТАРТ</span>
+                        </div>
+
+                        <div class="gift-route-card">
+
+                            <span class="gift-route-number">
+                                НАЧАЛО ПУТИ
+                            </span>
+
+                            <h3>
+                                ПЕРВОЕ ПОСЛАНИЕ
+                            </h3>
+
+                            <p>
+                                Участник получает первое сообщение,
+                                которое открывает историю и задаёт
+                                направление дальнейшего поиска.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ЭТАП 1 -->
+
+                    <article class="gift-route-point gift-route-left">
+
+                        <div class="gift-route-marker">
+                            <span>01</span>
+                        </div>
+
+                        <div class="gift-route-card">
+
+                            <span class="gift-route-number">
+                                ТОЧКА № 01
+                            </span>
+
+                            <h3>
+                                ПЕРВАЯ ПОДСКАЗКА
+                            </h3>
+
+                            <p>
+                                Здесь будет описание первого этапа:
+                                загадки, задания или предмета,
+                                который поможет продолжить поиски.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ЭТАП 2 -->
+
+                    <article class="gift-route-point gift-route-right">
+
+                        <div class="gift-route-marker">
+                            <span>02</span>
+                        </div>
+
+                        <div class="gift-route-card">
+
+                            <span class="gift-route-number">
+                                ТОЧКА № 02
+                            </span>
+
+                            <h3>
+                                СЛЕДУЮЩИЙ ШАГ
+                            </h3>
+
+                            <p>
+                                Описание второго этапа. Участнику
+                                предстоит применить логику, внимание
+                                или воспользоваться найденными
+                                ранее подсказками.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ЭТАП 3 -->
+
+                    <article class="gift-route-point gift-route-left">
+
+                        <div class="gift-route-marker">
+                            <span>03</span>
+                        </div>
+
+                        <div class="gift-route-card">
+
+                            <span class="gift-route-number">
+                                ТОЧКА № 03
+                            </span>
+
+                            <h3>
+                                ПОСЛЕДНЯЯ ЗАГАДКА
+                            </h3>
+
+                            <p>
+                                Предфинальное задание. Все найденные
+                                подсказки складываются в единую
+                                картину и помогают определить
+                                дальнейший маршрут.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                    <!-- ФИНИШ -->
+
+                    <article class="gift-route-point gift-route-finish">
+
+                        <div class="gift-route-marker">
+                            <span>ФИНИШ</span>
+                        </div>
+
+                        <div class="gift-route-card">
+
+                            <span class="gift-route-number">
+                                КОНЕЦ МАРШРУТА
+                            </span>
+
+                            <h3>
+                                ГЛАВНЫЙ СЮРПРИЗ
+                            </h3>
+
+                            <p>
+                                Финальная точка приключения.
+                                Участник находит подарок и узнаёт,
+                                к чему вела вся история.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <div class="gift-route-note">
+                    <span class="gift-route-note-star">★</span>
+
+                    <p>
+                        КАЖДЫЙ ШАГ ПРИБЛИЖАЕТ К САМОМУ ГЛАВНОМУ.
+                        НЕ СХОДИТЕ С МАРШРУТА!
+                    </p>
+                </div>
+
+            </section>
+
+            <!-- ЧТО ВХОДИТ В КОМПЛЕКТ -->
+
+            <section class="gift-kit">
+
+                <div class="gift-section-heading">
+
+                    <p class="gift-red-label">
+                        СОСТАВ НАБОРА
+                    </p>
+
+                    <h2>
+                        ЧТО ВХОДИТ<br>
+                        В КВЕСТ
+                    </h2>
+
+                    <p class="gift-section-description">
+                        Всё необходимое для организации
+                        небольшого домашнего приключения.
+                    </p>
+
+                </div>
+
+                <div class="gift-kit-grid">
+
+                    <article class="gift-kit-item">
+
+                        <span class="gift-kit-number">01</span>
+
+                        <div class="gift-kit-image gift-kit-image-one"></div>
+
+                        <h3>ИНСТРУКЦИЯ</h3>
+
+                        <p>
+                            Подробное руководство по подготовке
+                            и проведению квеста.
+                        </p>
+
+                    </article>
+
+                    <article class="gift-kit-item">
+
+                        <span class="gift-kit-number">02</span>
+
+                        <div class="gift-kit-image gift-kit-image-two"></div>
+
+                        <h3>ЗАДАНИЯ</h3>
+
+                        <p>
+                            Загадки, записки и материалы,
+                            необходимые для прохождения.
+                        </p>
+
+                    </article>
+
+                    <article class="gift-kit-item">
+
+                        <span class="gift-kit-number">03</span>
+
+                        <div class="gift-kit-image gift-kit-image-three"></div>
+
+                        <h3>ПОДСКАЗКИ</h3>
+
+                        <p>
+                            Дополнительные материалы,
+                            которые помогут организовать игру.
+                        </p>
+
+                    </article>
+
+                    <article class="gift-kit-item">
+
+                        <span class="gift-kit-number">04</span>
+
+                        <div class="gift-kit-image gift-kit-image-four"></div>
+
+                        <h3>ФИНАЛЬНЫЙ ЭТАП</h3>
+
+                        <p>
+                            Материалы для завершения
+                            приключения и вручения подарка.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+            <!-- КАК ПОДГОТОВИТЬ КВЕСТ -->
+
+            <section class="gift-preparation">
+
+                <div class="gift-preparation-content">
+
+                    <p class="gift-red-label">
+                        ПЕРЕД НАЧАЛОМ
+                    </p>
+
+                    <h2>
+                        ПОДГОТОВЬТЕ<br>
+                        МЕСТО ДЛЯ<br>
+                        ПРИКЛЮЧЕНИЯ
+                    </h2>
+
+                    <div class="gift-story-line"></div>
+
+                    <p>
+                        Здесь будет информация о подготовке:
+                        что нужно распечатать, какие предметы
+                        подготовить заранее и как разместить
+                        подсказки.
+                    </p>
+
+                    <p>
+                        Следуйте инструкции, чтобы участник
+                        смог пройти весь маршрут без лишних
+                        затруднений.
+                    </p>
+
+                </div>
+
+                <div class="gift-preparation-photo"></div>
+
+            </section>
+
+            <!-- ПОКУПКА -->
+
+            <section class="gift-purchase" id="gift-purchase">
+
+                <div class="gift-ticket">
+
+                    <div class="gift-ticket-top">
+                        <span>КВЕСТ ХОУМ</span>
+                        <span>ПОИСК ПОДАРКОВ</span>
+                        <span>№ 001</span>
+                    </div>
+
+                    <div class="gift-ticket-main">
+
+                        <div class="gift-ticket-info">
+
+                            <p class="gift-red-label">
+                                ВАШЕ ПРИКЛЮЧЕНИЕ НАЧИНАЕТСЯ ЗДЕСЬ
+                            </p>
+
+                            <h2>
+                                НАЗВАНИЕ КВЕСТА
+                            </h2>
+
+                            <p>
+                                Готовый цифровой квест для тех,
+                                кто хочет превратить вручение подарка
+                                в настоящее приключение.
+                                Подготовьте материалы, следуйте
+                                инструкции и отправляйтесь по маршруту.
+                            </p>
+
+                            <div class="gift-ticket-details">
+
+                                <div>
+                                    <span>ФОРМАТ</span>
+                                    <strong>ЦИФРОВОЙ PDF</strong>
+                                </div>
+
+                                <div>
+                                    <span>ДЛИТЕЛЬНОСТЬ</span>
+                                    <strong>2–3 ЧАСА</strong>
+                                </div>
+
+                                <div>
+                                    <span>ПОВОД</span>
+                                    <strong>ДЕНЬ РОЖДЕНИЯ</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="gift-ticket-price">
+
+                            <span class="gift-price-label">
+                                СТОИМОСТЬ КВЕСТА
+                            </span>
+
+                            <strong class="gift-price">
+                                990 ₽
+                            </strong>
+
+                            <div class="gift-quantity">
+
+                                <button
+                                    type="button"
+                                    id="gift-quantity-minus"
+                                    aria-label="Уменьшить количество"
+                                >
+                                    −
+                                </button>
+
+                                <span id="gift-quantity-value">1</span>
+
+                                <button
+                                    type="button"
+                                    id="gift-quantity-plus"
+                                    aria-label="Увеличить количество"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+                            <button
+                                class="gift-button gift-add-button"
+                                id="gift-add-to-cart"
+                                type="button"
+                            >
+                                ДОБАВИТЬ В КОРЗИНУ
+                                <span>→</span>
+                            </button>
+
+                            <p
+                                class="gift-purchase-message"
+                                id="gift-purchase-message"
+                                role="status"
+                            >
+                                Цифровой формат. Материалы предоставляются после покупки.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <div class="gift-ticket-bottom">
+                        <span>ОСОБЫЙ ПОДАРОК</span>
+                        <span>КВЕСТ № 001</span>
+                        <span>КВЕСТ ХОУМ</span>
+                    </div>
+
+                    <div class="gift-ticket-stamp">
+                        ПРОВЕРЕНО
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- ПОДВАЛ -->
+
+        <footer class="footer" id="contacts">
+
+            <div class="footer-logo">
+
+                <a href="../home.html" class="logo">
+                    <span class="logo-star">★</span>
+                    <span class="logo-text">КВЕСТ<br>ХОУМ</span>
+                </a>
+
+                <p>Квесты с историей</p>
+
+            </div>
+
+            <nav class="footer-navigation">
+                <a href="../home.html#gifts">Квесты</a>
+                <a href="../home.html#author-quests">Квесты на заказ</a>
+                <a href="../home.html#contacts">Контакты</a>
+            </nav>
+
+            <div class="footer-contacts">
+
+                <a href="tel:+74951234567">
+                    +7 (495) 123-45-67
+                </a>
+
+                <a href="mailto:hello@questhom.ru">
+                    hello@questhom.ru
+                </a>
+
+            </div>
+
+            <div class="footer-documents">
+                <a href="#">Политика конфиденциальности</a>
+                <a href="#">Пользовательское соглашение</a>
+            </div>
+
+        </footer>
+
+        <!-- ОКНО АВТОРИЗАЦИИ -->
+
+        <div class="modal" id="auth-modal" aria-hidden="true">
+
+            <div class="modal-content">
+
+                <button class="modal-close" aria-label="Закрыть">
+                    ×
+                </button>
+
+                <h2>ВХОД</h2>
+
+                <form id="auth-form">
+
+                    <label for="auth-email">
+                        Электронная почта
+                    </label>
+
+                    <input
+                        type="email"
+                        id="auth-email"
+                        required
+                    >
+
+                    <label for="auth-password">
+                        Пароль
+                    </label>
+
+                    <input
+                        type="password"
+                        id="auth-password"
+                        required
+                    >
+
+                    <button type="submit" class="button">
+                        Войти
+                    </button>
+
+                </form>
+
+                <button
+                    class="registration-switch"
+                    id="registration-switch"
+                >
+                    Регистрация
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- КОРЗИНА -->
+
+        <div class="cart-panel" id="cart-panel" aria-hidden="true">
+
+            <button class="cart-close" id="cart-close">
+                ×
+            </button>
+
+            <h2>КОРЗИНА</h2>
+
+            <div class="cart-content">
+                Пока здесь ничего нет.
+            </div>
+
+        </div>
+
+    </body>
+</html>
