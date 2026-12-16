@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#e9cfa2">
+        <meta name="description" content="Личный кабинет покупателя Квест Хоум.">
+        <title>Личный кабинет — Квест Хоум</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="home.css">
+        <link rel="stylesheet" href="account.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="supabase-config.js"></script>
+        <script src="account.js" defer></script>
+    </head>
+    <body class="account-page">
+        <header class="header account-header">
+            <a href="index.html" class="logo">
+                <span class="logo-star">★</span>
+                <span class="logo-text">КВЕСТ<br>ХОУМ</span>
+            </a>
+            <nav class="navigation">
+                <a href="index.html#gifts">Квесты</a>
+                <a href="index.html#custom-quest">Квесты на заказ</a>
+                <a href="index.html#contacts">Контакты</a>
+            </nav>
+            <div class="header-actions">
+                <a href="index.html" class="account-back-link">
+                    На главную
+                </a>
+            </div>
+        </header>
+        <main class="account-main">
+            <section class="account-heading">
+                <p class="account-overline">КВЕСТ ХОУМ · ЛИЧНОЕ ДЕЛО ПОКУПАТЕЛЯ</p>
+                <h1>ЛИЧНЫЙ КАБИНЕТ</h1>
+                <div class="account-heading-line"></div>
+                <p>Ваши покупки, документы и личные данные в одном месте.</p>
+            </section>
+            <div class="account-layout">
+                <aside class="account-sidebar">
+                    <div class="account-user-card">
+                        <div class="account-avatar">★</div>
+                        <p class="account-user-label">ПОКУПАТЕЛЬ</p>
+                        <h2 id="account-user-name">Загрузка...</h2>
+                        <p id="account-user-email"></p>
+                    </div>
+                    <nav class="account-menu">
+                        <a href="#profile" class="account-menu-link is-active">
+                            <span>01</span> Мой профиль
+                        </a>
+                        <a href="#purchases" class="account-menu-link">
+                            <span>02</span> Мои покупки
+                        </a>
+                        <a href="#files" class="account-menu-link">
+                            <span>03</span> Мои файлы
+                        </a>
+                        <a href="#custom-orders" class="account-menu-link">
+                            <span>04</span> Индивидуальные заказы
+                        </a>
+                        <a href="#order-history" class="account-menu-link">
+                            <span>05</span> История заказов
+                        </a>
+                    </nav>
+                    <button type="button" class="account-logout" id="account-logout">
+                        ВЫЙТИ ИЗ АККАУНТА
+                    </button>
+                </aside>
+                <div class="account-content">
+                    <section class="account-section" id="profile">
+                        <div class="account-section-heading">
+                            <p>РАЗДЕЛ № 01</p>
+                            <h2>МОЙ ПРОФИЛЬ</h2>
+                        </div>
+                        <div class="account-paper">
+                            <div class="account-field">
+                                <label>ИМЯ</label>
+                                <p id="profile-name">Загрузка...</p>
+                            </div>
+                            <div class="account-field">
+                                <label>ЭЛЕКТРОННАЯ ПОЧТА</label>
+                                <p id="profile-email">Загрузка...</p>
+                            </div>
+                            <div class="account-field">
+                                <label>ТЕЛЕФОН</label>
+                                <p id="profile-phone">Не указан</p>
+                            </div>
+                            <p class="account-note">
+                                Редактирование личных данных будет доступно после подключения профиля.
+                            </p>
+                        </div>
+                    </section>
+                    <section class="account-section" id="purchases">
+                        <div class="account-section-heading">
+                            <p>РАЗДЕЛ № 02</p>
+                            <h2>МОИ ПОКУПКИ</h2>
+                        </div>
+                        <div class="account-paper account-empty">
+                            <span class="account-empty-mark">№</span>
+                            <h3>ЗДЕСЬ БУДУТ ВАШИ КВЕСТЫ</h3>
+                            <p>После покупки приобретённые квесты появятся в этом разделе.</p>
+                            <a href="index.html#gifts" class="account-action-link">
+                                ПЕРЕЙТИ К КВЕСТАМ →
+                            </a>
+                        </div>
+                    </section>
+                    <section class="account-section" id="files">
+                        <div class="account-section-heading">
+                            <p>РАЗДЕЛ № 03</p>
+                            <h2>МОИ ФАЙЛЫ</h2>
+                        </div>
+                        <div class="account-paper account-empty">
+                            <span class="account-empty-mark">PDF</span>
+                            <h3>ВАШИ МАТЕРИАЛЫ</h3>
+                            <p>Здесь будут доступны файлы купленных квестов и дополнительные материалы.</p>
+                        </div>
+                    </section>
+                    <section class="account-section" id="custom-orders">
+                        <div class="account-section-heading">
+                            <p>РАЗДЕЛ № 04</p>
+                            <h2>ИНДИВИДУАЛЬНЫЕ ЗАКАЗЫ</h2>
+                        </div>
+                        <div class="account-paper account-empty">
+                            <span class="account-empty-mark">★</span>
+                            <h3>ВАШИ ОСОБЫЕ ЗАКАЗЫ</h3>
+                            <p>Здесь будут отображаться заявки на создание персональных квестов и их статусы.</p>
+                            <a href="index.html#custom-quest" class="account-action-link">
+                                ЗАКАЗАТЬ КВЕСТ →
+                            </a>
+                        </div>
+                    </section>
+                    <section class="account-section" id="order-history">
+                        <div class="account-section-heading">
+                            <p>РАЗДЕЛ № 05</p>
+                            <h2>ИСТОРИЯ ЗАКАЗОВ</h2>
+                        </div>
+                        <div class="account-paper account-empty">
+                            <span class="account-empty-mark">№</span>
+                            <h3>ИСТОРИЯ ПОКУПОК</h3>
+                            <p>Здесь будут собраны ваши заказы, даты и информация об оплате.</p>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <footer class="account-footer">
+            <span>КВЕСТ ХОУМ</span>
+            <span>КВЕСТЫ С ИСТОРИЕЙ</span>
+            <a href="index.html">НА ГЛАВНУЮ ↑</a>
+        </footer>
+    </body>
+</html>
