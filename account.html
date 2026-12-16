@@ -75,20 +75,52 @@
                             <h2>МОЙ ПРОФИЛЬ</h2>
                         </div>
                         <div class="account-paper">
-                            <div class="account-field">
-                                <label>ИМЯ</label>
-                                <p id="profile-name">Загрузка...</p>
-                            </div>
-                            <div class="account-field">
-                                <label>ЭЛЕКТРОННАЯ ПОЧТА</label>
-                                <p id="profile-email">Загрузка...</p>
-                            </div>
-                            <div class="account-field">
-                                <label>ТЕЛЕФОН</label>
-                                <p id="profile-phone">Не указан</p>
-                            </div>
+                            <form id="profile-form">
+                                <div class="account-field">
+                                    <label for="profile-name">ИМЯ</label>
+                                    <input
+                                        type="text"
+                                        id="profile-name"
+                                        name="full_name"
+                                        required
+                                        maxlength="100"
+                                        disabled
+                                    >
+                                </div>
+                                <div class="account-field">
+                                    <label for="profile-email">ЭЛЕКТРОННАЯ ПОЧТА</label>
+                                    <input
+                                        type="email"
+                                        id="profile-email"
+                                        name="email"
+                                        disabled
+                                    >
+                                </div>
+                                <div class="account-field">
+                                    <label for="profile-phone">ТЕЛЕФОН</label>
+                                    <input
+                                        type="tel"
+                                        id="profile-phone"
+                                        name="phone"
+                                        maxlength="30"
+                                        placeholder="Введите номер телефона"
+                                        disabled
+                                    >
+                                </div>
+                                <div class="account-profile-actions">
+                                    <button type="button" id="profile-edit">
+                                        РЕДАКТИРОВАТЬ
+                                    </button>
+                                    <button type="submit" id="profile-save" hidden>
+                                        СОХРАНИТЬ ИЗМЕНЕНИЯ
+                                    </button>
+                                    <button type="button" id="profile-cancel" hidden>
+                                        ОТМЕНА
+                                    </button>
+                                </div>
+                            </form>
                             <p class="account-note">
-                                Редактирование личных данных будет доступно после подключения профиля.
+                                Личные данные можно изменить в любое время.
                             </p>
                         </div>
                     </section>
