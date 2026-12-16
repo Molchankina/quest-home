@@ -22,27 +22,51 @@ if (menuButton && navigation) {
 const authModal = document.getElementById("auth-modal");
 const authForm = document.getElementById("auth-form");
 const modalClose = document.querySelector(".modal-close");
-const registrationSwitch = document.getElementById(
-    "registration-switch"
-);
+const registrationSwitch = document.getElementById("registration-switch");
+const authNameField = document.getElementById("auth-name-field");
+const authNameInput = document.getElementById("auth-name");
+const authEmailInput = document.getElementById("auth-email");
+const authPasswordInput = document.getElementById("auth-password");
+const accountButton = document.getElementById("account-button");
+const accountButtonLabel = document.getElementById("account-button-label");
 let authMode = "login";
-document.querySelectorAll("[data-modal]").forEach(button => {
-    button.addEventListener("click", () => {
-        const modalId = button.dataset.modal;
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.add("is-open");
-            modal.setAttribute("aria-hidden", "false");
-            document.body.style.overflow = "hidden";
-        }
-    });
-});
+let currentSession = null;
+function updateAccountButton(session) {
+    currentSession = session;
+    if (!accountButtonLabel) return;
+    accountButtonLabel.textContent = session
+        ? "Выйти"
+        : "Войти / Регистрация";
+}
+function openAuthModal() {
+    if (!authModal) return;
+    authModal.classList.add("is-open");
+    authModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+}
 function closeAuthModal() {
     if (!authModal) return;
     authModal.classList.remove("is-open");
     authModal.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
 }
+document.querySelectorAll("[data-modal]").forEach(button => {
+    button.addEventListener("click", async () => {
+        const modalId = button.dataset.modal;
+        if (modalId === "auth-modal" && currentSession) {
+            const { error } =
+                await window.supabaseClient.auth.signOut();
+            if (error) {
+                alert("Не удалось выйти из аккаунта: " + error.message);
+            }
+            return;
+        }
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            openAuthModal();
+        }
+    });
+});
 if (modalClose) {
     modalClose.addEventListener("click", closeAuthModal);
 }
@@ -64,23 +88,107 @@ if (registrationSwitch) {
             heading.textContent = "РЕГИСТРАЦИЯ";
             submitButton.textContent = "Зарегистрироваться";
             registrationSwitch.textContent = "Уже есть аккаунт? Войти";
+            authNameField.hidden = false;
+            authNameInput.required = true;
+            authPasswordInput.autocomplete = "new-password";
         } else {
             heading.textContent = "ВХОД";
             submitButton.textContent = "Войти";
             registrationSwitch.textContent = "Регистрация";
+            authNameField.hidden = true;
+            authNameInput.required = false;
+            authPasswordInput.autocomplete = "current-password";
         }
         removeFormMessage(authForm);
     });
 }
 if (authForm) {
-    authForm.addEventListener("submit", event => {
+    authForm.addEventListener("submit", async event => {
         event.preventDefault();
-        showFormMessage(
-            authForm,
-            "Интерфейс готов. Для регистрации и входа необходимо подключить серверную авторизацию."
+        const submitButton = authForm.querySelector(
+            'button[type="submit"]'
         );
+        const email = authEmailInput.value.trim();
+        const password = authPasswordInput.value;
+        const supabase = window.supabaseClient;
+        if (!supabase) {
+            showFormMessage(
+                authForm,
+                "Не удалось подключиться к Supabase. Проверьте настройки подключения."
+            );
+            return;
+        }
+        submitButton.disabled = true;
+        removeFormMessage(authForm);
+        try {
+            if (authMode === "register") {
+                const fullName = authNameInput.value.trim();
+                if (fullName.length < 2) {
+                    throw new Error("Введите имя длиной не менее двух символов.");
+                }
+                const { data, error } = await supabase.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            full_name: fullName
+                        }
+                    }
+                });
+                if (error) throw error;
+                if (data.session) {
+                    updateAccountButton(data.session);
+                    showFormMessage(
+                        authForm,
+                        "Регистрация прошла успешно. Вы вошли в аккаунт."
+                    );
+                } else {
+                    showFormMessage(
+                        authForm,
+                        "Регистрация выполнена. Проверьте электронную почту для подтверждения аккаунта."
+                    );
+                }
+            } else {
+                const { data, error } =
+                    await supabase.auth.signInWithPassword({
+                        email,
+                        password
+                    });
+                if (error) throw error;
+                updateAccountButton(data.session);
+                showFormMessage(
+                    authForm,
+                    "Вы успешно вошли в аккаунт."
+                );
+            }
+        } catch (error) {
+            showFormMessage(
+                authForm,
+                error.message || "Произошла ошибка. Попробуйте ещё раз."
+            );
+        } finally {
+            submitButton.disabled = false;
+        }
     });
 }
+// Восстанавливаем сохранённую сессию
+async function initializeAuth() {
+    const supabase = window.supabaseClient;
+    if (!supabase) {
+        console.error("Supabase не подключён.");
+        return;
+    }
+    const { data, error } = await supabase.auth.getSession();
+    if (error) {
+        console.error("Ошибка получения сессии:", error.message);
+        return;
+    }
+    updateAccountButton(data.session);
+    supabase.auth.onAuthStateChange((event, session) => {
+        updateAccountButton(session);
+    });
+}
+initializeAuth();
 const searchForm = document.getElementById("search-form");
 const searchInput = document.getElementById("gift-search-input");
 if (searchForm && searchInput) {

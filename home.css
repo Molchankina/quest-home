@@ -1062,3 +1062,6 @@ footer::after{
         height: 65px;
     }
 }
+#auth-form [hidden] {
+    display: none !important;
+}

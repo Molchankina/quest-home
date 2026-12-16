@@ -27,14 +27,14 @@
                     <a href="#contacts">Контакты</a>
                 </nav>
                 <div class="header-actions">
-                    <button class="account-button" data-modal="auth-modal">
+                    <button class="account-button" id="account-button" data-modal="auth-modal">
                         <span class="account-icon" aria-hidden="true">
                             <svg viewBox="0 0 24 24">
                                 <circle cx="12" cy="8" r="4" />
                                 <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" />
                             </svg>
                         </span>
-                        <span>Войти<br>/ Регистрация</span>
+                        <span id="account-button-label">Войти<br>/ Регистрация</span>
                     </button>
                     <button class="cart-button" id="cart-button">
                         <span class="cart-icon" aria-hidden="true"></span>
@@ -154,10 +154,31 @@
                 </button>
                 <h2>ВХОД</h2>
                 <form id="auth-form">
+                    <div id="auth-name-field" hidden>
+                        <label for="auth-name">Ваше имя</label>
+                        <input
+                            type="text"
+                            id="auth-name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                        >
+                    </div>
                     <label for="auth-email">Электронная почта</label>
-                    <input type="email" id="auth-email" required>
+                    <input
+                        type="email"
+                        id="auth-email"
+                        autocomplete="email"
+                        required
+                    >
                     <label for="auth-password">Пароль</label>
-                    <input type="password" id="auth-password" required>
+                    <input
+                        type="password"
+                        id="auth-password"
+                        autocomplete="current-password"
+                        minlength="6"
+                        required
+                    >
                     <button type="submit" class="button">
                         Войти
                     </button>
