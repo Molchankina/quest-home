@@ -152,10 +152,7 @@ if (authForm) {
                     });
                 if (error) throw error;
                 updateAccountButton(data.session);
-                showFormMessage(
-                    authForm,
-                    "Вы успешно вошли в аккаунт."
-                );
+                window.location.replace("account.html");
             }
         } catch (error) {
             showFormMessage(
