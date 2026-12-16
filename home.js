@@ -35,7 +35,7 @@ function updateAccountButton(session) {
     currentSession = session;
     if (!accountButtonLabel) return;
     accountButtonLabel.textContent = session
-        ? "Выйти"
+        ? "Личный кабинет"
         : "Войти / Регистрация";
 }
 function openAuthModal() {
@@ -51,14 +51,10 @@ function closeAuthModal() {
     document.body.style.overflow = "";
 }
 document.querySelectorAll("[data-modal]").forEach(button => {
-    button.addEventListener("click", async () => {
+    button.addEventListener("click", () => {
         const modalId = button.dataset.modal;
         if (modalId === "auth-modal" && currentSession) {
-            const { error } =
-                await window.supabaseClient.auth.signOut();
-            if (error) {
-                alert("Не удалось выйти из аккаунта: " + error.message);
-            }
+            window.location.href = "account.html";
             return;
         }
         const modal = document.getElementById(modalId);

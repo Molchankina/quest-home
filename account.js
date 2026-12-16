@@ -12,7 +12,7 @@ function showProfileError(message) {
     }
 }
 async function loadAccount() {
-    if (!supabase) {
+    if (!accountSupabase) {
         showProfileError("Не удалось подключиться к Supabase.");
         return;
     }
