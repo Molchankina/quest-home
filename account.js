@@ -322,6 +322,11 @@ async function loadAccount() {
     showProfileMessage(
         "Данные загружены из вашего личного профиля."
     );
+    await Promise.all([
+        loadPurchases(),
+        loadCustomRequests(),
+        loadOrderHistory()
+    ]);
 }
 if (editButton) {
     editButton.addEventListener("click", () => {
@@ -394,8 +399,3 @@ if (logoutButton) {
     });
 }
 loadAccount();
-await Promise.all([
-    loadPurchases(),
-    loadCustomRequests(),
-    loadOrderHistory()
-]);
