@@ -455,3 +455,109 @@
         width: 100%;
     }
 }
+.account-data-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.account-loading {
+    margin: 0;
+    color: var(--account-red);
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 900;
+}
+.account-data-card {
+    padding: 22px;
+    border: 1px solid var(--account-line);
+    border-left: 4px solid var(--account-red);
+    background: rgba(255, 248, 230, 0.35);
+}
+.account-data-card-top,
+.account-data-card-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.account-data-card-top {
+    padding-bottom: 13px;
+    border-bottom: 1px dashed var(--account-line);
+    color: var(--account-red);
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 900;
+}
+.account-data-card h3 {
+    margin: 18px 0;
+    padding: 0;
+    color: var(--account-brown);
+    font-size: 19px;
+    line-height: 1.25;
+    transform: none;
+}
+.account-data-card-bottom {
+    padding-top: 15px;
+    border-top: 1px solid var(--account-line);
+    font-size: 13px;
+}
+.account-data-card-bottom strong {
+    color: var(--account-red);
+    font-size: 16px;
+}
+.account-data-description,
+.account-order-items p,
+.account-data-details p {
+    font-size: 13px;
+    line-height: 1.5;
+}
+.account-data-description {
+    margin-bottom: 18px;
+}
+.account-data-details {
+    margin: 15px 0;
+}
+.account-data-details p {
+    margin: 7px 0;
+}
+.account-data-status {
+    display: inline-block;
+    padding: 7px 10px;
+    border: 1px solid var(--account-red);
+    color: var(--account-red);
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 900;
+}
+.account-admin-comment {
+    margin-top: 18px;
+    padding: 14px;
+    border-left: 3px solid var(--account-brown);
+    background: rgba(89, 55, 42, 0.06);
+    font-size: 13px;
+    line-height: 1.5;
+}
+.account-admin-comment p {
+    margin: 7px 0 0;
+}
+.account-order-items {
+    padding: 12px 0;
+}
+.account-order-items p {
+    margin: 7px 0;
+}
+.account-data-date {
+    margin: 12px 0 0;
+    color: #806247;
+    font-size: 11px;
+}
+@media (max-width: 650px) {
+    .account-data-card {
+        padding: 17px;
+    }
+    .account-data-card-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
