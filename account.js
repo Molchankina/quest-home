@@ -1,4 +1,4 @@
-const supabase = window.supabaseClient;
+const accountSupabase = window.supabaseClient;
 const userName = document.getElementById("account-user-name");
 const userEmail = document.getElementById("account-user-email");
 const profileName = document.getElementById("profile-name");
@@ -17,7 +17,7 @@ async function loadAccount() {
         return;
     }
     const { data: sessionData, error: sessionError } =
-        await supabase.auth.getSession();
+        await accountSupabase.auth.getSession();
     if (sessionError) {
         showProfileError("Не удалось проверить авторизацию.");
         return;
@@ -34,7 +34,7 @@ async function loadAccount() {
     userEmail.textContent = email;
     profileName.textContent = metadataName;
     profileEmail.textContent = email;
-    const { data: profile, error: profileError } = await supabase
+    const { data: profile, error: profileError } = await accountSupabase
         .from("profiles")
         .select("full_name, phone")
         .eq("id", user.id)
@@ -62,7 +62,7 @@ if (logoutButton) {
     logoutButton.addEventListener("click", async () => {
         logoutButton.disabled = true;
         logoutButton.textContent = "ВЫХОД...";
-        const { error } = await supabase.auth.signOut();
+        const { error } = await accountSupabase.auth.signOut();
         if (error) {
             console.error("Ошибка выхода:", error);
             logoutButton.disabled = false;
