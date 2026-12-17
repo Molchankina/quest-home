@@ -204,7 +204,6 @@ p {
     grid-template-columns: 0.9fr 1.1fr;
     gap: 80px;
     padding: 75px 0;
-    max-width: 96%;
 }
 .brig-about-heading h2 {
     margin: 22px 0 0;
@@ -738,11 +737,11 @@ p {
         padding: 45px 0;
     }
     .brig-about-heading h2 {
-        font-size: 43px;
+        font-size: clamp(35px, 5.3vw, 43px);
     }
     .brig-about-text {
         padding: 0;
-        font-size: 14px;
+        font-size: clamp(10px, 1.5vw, 14px);
         line-height: 1.6;
     }
     .brig-about-bottom {
