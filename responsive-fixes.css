@@ -517,15 +517,36 @@ button {
         border-left: 0 !important;
     }
 }
-@media (max-width: 800px) {
+@media (max-width: 1050px) {
     .garland-overlay {
-        height: clamp(45px, 8vw, 58px) !important;
+        height: clamp(20px, 4vw, 55px) !important;
+        overflow: hidden !important;
     }
     .garland-image {
-        width: 100%;
+        width: 140%;
+        max-width: none;
         height: 100%;
         max-height: none;
-        object-fit: contain;
+        object-fit: cover;
         object-position: center top;
+        margin-left: -20%;
     }
+}
+.gift-photo {
+    background-position: right center !important;
+    background-size: cover !important;
+}
+.gift-content h2{
+    -webkit-text-stroke: 0.7px #F9EBD2;
+    paint-order: stroke fill;
+    text-shadow:
+        1px 1px 2px rgba(45, 28, 18, 0.75),
+        -1px -1px 2px rgba(45, 28, 18, 0.45);
+}
+.author-direction-content h2{
+    -webkit-text-stroke: 0.7px #F9EBD2;
+    paint-order: stroke fill;
+    text-shadow:
+        1px 1px 2px rgba(45, 28, 18, 0.75),
+        -1px -1px 2px rgba(45, 28, 18, 0.45);
 }

@@ -56,7 +56,7 @@ p {
 .brig-overline,
 .brig-red-label {
     font-family: var(--heading-font);
-    font-size: 11px;
+    font-size: clamp(10px, 1.5vw, 11px);
     font-weight: 900;
     letter-spacing: 1.5px;
 }
@@ -145,7 +145,7 @@ p {
 .brig-hero h1 {
     padding: 25px 0;
     color: var(--brig-paper-light);
-    font-size: clamp(65px, 6vw, 85px);
+    font-size: clamp(55px, 5.5vw, 85px);
     font-weight: 900;
     line-height: 0.88;
     letter-spacing: -4px;
@@ -650,6 +650,9 @@ p {
     .brig-hero-stamp strong {
         font-size: 12px;
     }
+    .brig-about-heading h2{
+        font-size: clamp(28px, 7vw, 33px);
+    }
     .brig-about {
         padding: 20px 6% 20px;
     }
@@ -659,6 +662,10 @@ p {
     .brig-kit-list {
         grid-template-columns: repeat(2, 1fr);
         gap: 35px 20px;
+    }
+    .brig-ticket-info h2{
+        text-align: center;
+        max-width: none;
     }
     .brig-ticket-main {
         gap: 25px;
@@ -702,7 +709,7 @@ p {
         width: 100%;
     }
     .brig-hero h1 {
-        font-size: clamp(40px, 13vw, 65px);
+        font-size: clamp(40px, 13vw, 60px);
         letter-spacing: -2px;
     }
     .brig-hero-description {
@@ -737,7 +744,7 @@ p {
         padding: 45px 0;
     }
     .brig-about-heading h2 {
-        font-size: clamp(35px, 5.3vw, 43px);
+        font-size: clamp(29px, 5.3vw, 43px);
     }
     .brig-about-text {
         padding: 0;
@@ -887,14 +894,14 @@ p {
         display: none;
     }
 }
-@media (max-width: 360px) {
+@media (max-width: 390px) {
     .brig-hero {
         min-height: 550px;
         padding-right: 18px;
         padding-left: 18px;
     }
     .brig-hero h1 {
-        font-size: 49px;
+        font-size: 42px;
     }
     .brig-hero-stamp {
         width: 70px;
@@ -902,6 +909,15 @@ p {
     }
     .brig-hero-stamp strong {
         font-size: 24px;
+    }
+    .brig-game-heading h2 {
+        font-size: clamp(28px, 7vw, 35px);
+    }
+    .brig-atmosphere-content h2 {
+        font-size: clamp(28px, 7.2vw, 37px);
+    }
+    .brig-kit-heading h2{
+        font-size: clamp(28px, 10vw, 30px);
     }
     .brig-kit-image {
         height: 120px;
