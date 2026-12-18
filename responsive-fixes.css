@@ -517,3 +517,15 @@ button {
         border-left: 0 !important;
     }
 }
+@media (max-width: 800px) {
+    .garland-overlay {
+        height: clamp(30px, 8vw, 58px) !important;
+    }
+    .garland-image {
+        width: 100%;
+        height: 100%;
+        max-height: none;
+        object-fit: contain;
+        object-position: center top;
+    }
+}
