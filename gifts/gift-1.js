@@ -1,6 +1,5 @@
+"use strict";
 (function () {
-    "use strict";
-    let quantity = 1;
     const quantityValue = document.getElementById(
         "gift-quantity-value"
     );
@@ -16,72 +15,74 @@
     const purchaseMessage = document.getElementById(
         "gift-purchase-message"
     );
-    const cartButton = document.getElementById(
-        "cart-button"
-    );
-    const cartContent = document.querySelector(
-        ".cart-content"
-    );
-    // УМЕНЬШЕНИЕ КОЛИЧЕСТВА
-    if (quantityMinus && quantityValue) {
-        quantityMinus.addEventListener("click", function () {
-            if (quantity > 1) {
-                quantity--;
-                quantityValue.textContent = quantity;
-            }
+    let quantity = 1;
+    function updateQuantity() {
+        if (quantityValue) {
+            quantityValue.textContent = String(quantity);
+        }
+    }
+    if (quantityMinus) {
+        quantityMinus.addEventListener("click", () => {
+            quantity = Math.max(1, quantity - 1);
+            updateQuantity();
         });
     }
-    // УВЕЛИЧЕНИЕ КОЛИЧЕСТВА
-    if (quantityPlus && quantityValue) {
-        quantityPlus.addEventListener("click", function () {
-            quantity++;
-            quantityValue.textContent = quantity;
+    if (quantityPlus) {
+        quantityPlus.addEventListener("click", () => {
+            quantity = Math.min(99, quantity + 1);
+            updateQuantity();
         });
     }
-    // ДОБАВЛЕНИЕ В КОРЗИНУ
-    if (addToCart && cartContent) {
-        addToCart.addEventListener("click", function () {
-            const productTitle = document.querySelector(
+    if (addToCart) {
+        addToCart.addEventListener("click", () => {
+            const titleElement = document.querySelector(
                 ".gift-ticket-info h2"
             );
-            const productPrice = document.querySelector(
-                ".gift-price"
+            const priceElement = document.querySelector(".gift-price");
+            const title = titleElement?.textContent.trim() || "";
+            const priceText = priceElement?.textContent || "";
+            const price = Number(
+                priceText
+                    .replace(/\s/g, "")
+                    .replace(",", ".")
+                    .replace(/[^\d.]/g, "")
             );
-            const productName = productTitle
-                ? productTitle.textContent.trim()
-                : "Подарочный квест";
-            const productCost = productPrice
-                ? productPrice.textContent.trim()
-                : "990 ₽";
-            // Создаём элемент товара
-            const cartItem = document.createElement("div");
-            cartItem.className = "gift-cart-item";
-            const cartItemTitle = document.createElement("strong");
-            cartItemTitle.textContent = productName;
-            const cartItemPrice = document.createElement("p");
-            cartItemPrice.textContent =
-                "Стоимость: " + productCost;
-            const cartItemQuantity = document.createElement("p");
-            cartItemQuantity.textContent =
-                "Количество экземпляров: " + quantity;
-            cartItem.appendChild(cartItemTitle);
-            cartItem.appendChild(cartItemPrice);
-            cartItem.appendChild(cartItemQuantity);
-            // Добавляем товар в корзину
-            cartContent.replaceChildren(cartItem);
-            // Сообщение под кнопкой
-            if (purchaseMessage) {
-                purchaseMessage.textContent =
-                    "Квест добавлен в корзину. Количество: " +
-                    quantity +
-                    ".";
-                purchaseMessage.classList.add("is-active");
+            if (
+                !title ||
+                !Number.isFinite(price) ||
+                price <= 0 ||
+                /НАЗВАНИЕ КВЕСТА/i.test(title) ||
+                /\[.*\]/.test(priceText)
+            ) {
+                if (purchaseMessage) {
+                    purchaseMessage.textContent =
+                        "Покупка пока недоступна: заполните название и стоимость квеста.";
+                    purchaseMessage.classList.add("is-active");
+                }
+                return;
             }
-            // Открываем общую корзину
-            if (cartButton) {
-                cartButton.click();
+            if (typeof window.addQuestToCart !== "function") {
+                if (purchaseMessage) {
+                    purchaseMessage.textContent =
+                        "Не удалось загрузить корзину. Обновите страницу.";
+                }
+                return;
+            }
+            const result = window.addQuestToCart({
+                id: "gift-quest-001",
+                title,
+                price,
+                quantity
+            });
+            if (purchaseMessage) {
+                purchaseMessage.textContent = result.message;
+                purchaseMessage.classList.toggle("is-active", result.success);
+            }
+            if (result.success) {
+                document.getElementById("cart-button")?.click();
             }
         });
     }
+    updateQuantity();
     console.log("Подарочный квест: страница загружена.");
 })();

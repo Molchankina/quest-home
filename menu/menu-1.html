@@ -9,8 +9,11 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Science+Gothic:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="../supabase-config.js"></script>
         <link rel="stylesheet" href="../home.css">
         <link rel="stylesheet" href="menu-1.css">
+        <link rel="stylesheet" href="../responsive-fixes.css">
         <script src="../home.js" defer></script>
         <script src="menu-1.js" defer></script>
     </head>
@@ -369,6 +372,16 @@
                 </button>
                 <h2>ВХОД</h2>
                 <form id="auth-form">
+                    <div id="auth-name-field" hidden>
+                        <label for="auth-name">Ваше имя</label>
+                        <input
+                            type="text"
+                            id="auth-name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                        >
+                    </div>
                     <label for="auth-email">
                         Электронная почта
                     </label>
