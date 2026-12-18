@@ -54,6 +54,7 @@ button {
 .modal {
     overflow-y: auto;
     overscroll-behavior: contain;
+    z-index: 1000000000;
     padding:
         max(16px, env(safe-area-inset-top))
         16px
