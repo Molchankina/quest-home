@@ -519,7 +519,7 @@ button {
 }
 @media (max-width: 800px) {
     .garland-overlay {
-        height: clamp(30px, 8vw, 58px) !important;
+        height: clamp(45px, 8vw, 58px) !important;
     }
     .garland-image {
         width: 100%;
